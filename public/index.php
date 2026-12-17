@@ -1,16 +1,17 @@
 <?php
 session_start();
 
+require __DIR__ . '/../src/Controleur/PageController.php';
+
 $route = trim($_SERVER['PATH_INFO'] ?? '', '/');
+$controleur = new PageController();
 
 switch ($route) {
     case '':
-        case 'accueil':
-            echo 'Accueil';
-            break;
+    case 'accueil':
+        $controleur->accueil();
+        break;
 
-            default:
-                http_response_code(404);
-                echo 'Erreur 404 page non trouvé';
-
+    default:
+        $controleur->introuvable();
 }
