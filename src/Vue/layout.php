@@ -1,3 +1,10 @@
+<?php
+/**
+ * Page de base commune, affichée par PageController::afficher()
+ * @var string $titre   Titre de l'onglet
+ * @var string $contenu HTML de la vue
+ */
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
