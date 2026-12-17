@@ -1,4 +1,2 @@
-<a href="accueil" class="logo">Ma Boutique en ligne</a>
-<nav class="menu">
-    <a href="accueil">Accueil</a>
-</nav>
+<h1>Accueil</h1>
+<p>Bienvenue ! Le contenu de la page d'accueil viendra ici.</p>
