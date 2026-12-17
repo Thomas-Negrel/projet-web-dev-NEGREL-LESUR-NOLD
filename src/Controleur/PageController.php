@@ -2,7 +2,7 @@
 
 class PageController
 {
-
+    // Affiche une vue à l'intérieur de layout.php
     protected function afficher(string $titre, string $vue, array $donnees = []): void
     {
         extract($donnees);
@@ -16,12 +16,12 @@ class PageController
 
     public function accueil(): void
     {
-        require __DIR__ . '/../Vue/accueil.php';
+        $this->afficher('Accueil', 'accueil');
     }
 
     public function introuvable(): void
     {
         http_response_code(404);
-        require __DIR__ . '/../Vue/introuvable.php';
+        $this->afficher('Page introuvable', 'introuvable');
     }
 }

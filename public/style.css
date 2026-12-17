@@ -1,0 +1,73 @@
+/* --- Base --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Jost', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+a {
+    color: purple;
+}
+
+/* --- En-tête --- */
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 25px;
+    background-color: purple;
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+/* --- Contenu de la page --- */
+.contenu {
+    flex: 1; /* pousse le pied de page en bas */
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* --- Pied de page --- */
+.pied {
+    padding: 15px 25px;
+    background-color: #1e1b38;
+    color: #e0dede;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.pied p {
+    margin: 0;
+}
