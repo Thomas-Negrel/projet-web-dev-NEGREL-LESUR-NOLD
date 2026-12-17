@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= htmlspecialchars($titre) ?> - Ma Boutique en ligne</title>
+</head>
+<body>
+
+<header class="entete">
+    <a href="accueil" class="logo">Ma Boutique en ligne</a>
+    <nav class="menu">
+        <a href="accueil">Accueil</a>
+    </nav>
+</header>
+
+<main class="contenu">
+    <?= $contenu ?>
+</main>
+
+<footer class="pied">
+    <p>&copy; <?= date('Y') ?> Ma Boutique en ligne</p>
+</footer>
+
+</body>
+</html>
