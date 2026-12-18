@@ -1,6 +1,3 @@
-/* =========================================================
-   Couleurs et polices du site (maquette Figma)
-   ========================================================= */
 :root {
     --orange: #ff581f;          /* boutons, icône du logo */
     --orange-fonce: #e64a14;    /* survol des boutons */
@@ -13,7 +10,7 @@
     --police-texte: 'Be Vietnam Pro', system-ui, sans-serif;
 }
 
-/* --- Base --- */
+
 * {
     box-sizing: border-box;
 }
@@ -38,12 +35,10 @@ a {
     padding-inline: clamp(16px, 4vw, 48px);
 }
 
-/* Contenu d'une page classique : <div class="conteneur page"> ... </div> */
 .page {
     padding-block: 32px 48px;
 }
 
-/* --- Bandeau --- */
 .bandeau {
     padding-block: 8px;
     background: var(--noir);
@@ -57,7 +52,6 @@ a {
     gap: 16px;
 }
 
-/* --- Barre principale : logo + liens --- */
 .barre-principale {
     display: flex;
     flex-wrap: wrap;
@@ -130,7 +124,6 @@ a {
     color: var(--orange-texte);
 }
 
-/* --- Menu des catégories --- */
 .menu-categories {
     border-top: 1px solid var(--bordure);
     border-bottom: 1px solid var(--bordure);
@@ -168,7 +161,6 @@ a {
     color: var(--orange-texte);
 }
 
-/* --- Boutons --- */
 .bouton {
     display: inline-flex;
     align-items: center;
@@ -197,9 +189,7 @@ a {
     outline-offset: 3px;
 }
 
-/* --- Accueil : bannière (hero) --- */
 .hero {
-    /* Image dans public/assets/images/hero-frein.jpg, assombrie à gauche pour le texte */
     background:
             linear-gradient(90deg, var(--noir) 35%, rgba(21, 23, 28, 0.6) 60%, rgba(21, 23, 28, 0) 85%),
             url('assets/images/hero-frein.jpg') right center / cover no-repeat,
@@ -251,7 +241,6 @@ a {
     line-height: 1.6;
 }
 
-/* --- Accueil : carte "Mon véhicule" qui chevauche la bannière --- */
 .carte-vehicule {
     position: relative;
     display: flex;
@@ -297,7 +286,6 @@ a {
     font-size: 0.9375rem;
 }
 
-/* --- Contenu et pied de page --- */
 .contenu {
     flex: 1; /* pousse le pied de page en bas */
 }
@@ -309,7 +297,6 @@ a {
     font-size: 0.875rem;
 }
 
-/* --- Téléphone --- */
 @media (max-width: 640px) {
     .bandeau-interieur span:last-child {
         display: none;
