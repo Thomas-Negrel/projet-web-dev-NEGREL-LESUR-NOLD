@@ -1,3 +1,18 @@
+/* =========================================================
+   Couleurs et polices du site (maquette Figma)
+   ========================================================= */
+:root {
+    --orange: #ff581f;          /* boutons, icône du logo */
+    --orange-fonce: #e64a14;    /* survol des boutons */
+    --orange-texte: #c2410c;    /* texte orange sur fond blanc */
+    --noir: #15171c;            /* bandeau, hero, pied de page */
+    --texte: #171a21;
+    --texte-doux: #545b67;
+    --bordure: #e6e8ec;
+    --police-titre: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --police-texte: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
 /* --- Base --- */
 * {
     box-sizing: border-box;
@@ -8,66 +23,303 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    font-family: 'Jost', sans-serif;
-    background-color: #f4f4f4;
-    color: #333;
+    background: #fff;
+    color: var(--texte);
+    font: 1rem/1.5 var(--police-texte);
 }
 
 a {
-    color: purple;
+    color: var(--orange-texte);
 }
 
-/* --- En-tête --- */
-.entete {
+.conteneur {
+    width: min(100%, 1280px);
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 48px);
+}
+
+/* Contenu d'une page classique : <div class="conteneur page"> ... </div> */
+.page {
+    padding-block: 32px 48px;
+}
+
+/* --- Bandeau --- */
+.bandeau {
+    padding-block: 8px;
+    background: var(--noir);
+    color: #fff;
+    font-size: 0.875rem;
+}
+
+.bandeau-interieur {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 15px 25px;
-    background-color: purple;
+    gap: 16px;
 }
 
-.logo {
-    color: #fff;
-    font-size: 1.5rem;
-    font-weight: 700;
+/* --- Barre principale : logo + liens --- */
+.barre-principale {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 16px;
+}
+
+.marque {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--texte);
     text-decoration: none;
 }
 
-.menu {
-    display: flex;
-    gap: 20px;
+.icone-marque {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: var(--orange);
+    color: var(--noir);
 }
 
-.menu a {
-    color: #fff;
+.nom-marque {
+    font-family: var(--police-titre);
+    font-size: 1.75rem;
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.accent {
+    color: var(--orange-texte);
+}
+
+.marque:focus-visible {
+    outline: 2px solid var(--orange-texte);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.liens-utilitaires {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.liens-utilitaires a {
+    color: var(--texte);
+    font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
 }
 
-.menu a:hover {
-    text-decoration: underline;
+.liens-utilitaires a:hover {
+    color: var(--orange-texte);
 }
 
-/* --- Contenu de la page --- */
+.liens-utilitaires .lien-panier {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--orange-texte);
+}
+
+/* --- Menu des catégories --- */
+.menu-categories {
+    border-top: 1px solid var(--bordure);
+    border-bottom: 1px solid var(--bordure);
+}
+
+.menu-categories-interieur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.menu-categories ul {
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto; /* défilement horizontal sur petit écran */
+}
+
+.menu-categories a {
+    display: block;
+    padding-block: 14px;
+    color: var(--texte);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu-categories a:hover,
+.menu-categories a.actif,
+.menu-categories .lien-promo {
+    color: var(--orange-texte);
+}
+
+/* --- Boutons --- */
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--orange);
+    color: var(--noir);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bouton:hover {
+    background: var(--orange-fonce);
+}
+
+.bouton:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* --- Accueil : bannière (hero) --- */
+.hero {
+    /* Image dans public/assets/images/hero-frein.jpg, assombrie à gauche pour le texte */
+    background:
+            linear-gradient(90deg, var(--noir) 35%, rgba(21, 23, 28, 0.6) 60%, rgba(21, 23, 28, 0) 85%),
+            url('assets/images/hero-frein.jpg') right center / cover no-repeat,
+            var(--noir);
+    color: #fff;
+}
+
+.hero-interieur {
+    padding-block: 48px 96px;
+}
+
+.hero-surtitre {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    color: var(--orange);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-surtitre::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--orange);
+}
+
+.hero-titre {
+    margin: 0 0 20px;
+    font-family: var(--police-titre);
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+}
+
+.accent-vif {
+    color: var(--orange);
+}
+
+.hero-texte {
+    max-width: 440px;
+    margin: 0 0 28px;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+/* --- Accueil : carte "Mon véhicule" qui chevauche la bannière --- */
+.carte-vehicule {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+    margin-top: -40px;
+    margin-bottom: 48px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.carte-vehicule-icone {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: #fff1ea;
+    color: var(--orange-texte);
+}
+
+.carte-vehicule-texte {
+    flex: 1;
+    min-width: 200px;
+}
+
+.carte-vehicule h2 {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: 1.375rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.carte-vehicule p {
+    margin: 0;
+    color: var(--texte-doux);
+    font-size: 0.9375rem;
+}
+
+/* --- Contenu et pied de page --- */
 .contenu {
     flex: 1; /* pousse le pied de page en bas */
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 30px 20px;
 }
 
-/* --- Pied de page --- */
 .pied {
-    padding: 15px 25px;
-    background-color: #1e1b38;
-    color: #e0dede;
-    text-align: center;
-    font-size: 0.9rem;
+    padding-block: 16px;
+    background: var(--noir);
+    color: #c9ccd3;
+    font-size: 0.875rem;
 }
 
-.pied p {
-    margin: 0;
+/* --- Téléphone --- */
+@media (max-width: 640px) {
+    .bandeau-interieur span:last-child {
+        display: none;
+    }
+
+    .liens-utilitaires {
+        gap: 16px;
+    }
+
+    .menu-categories .lien-promo {
+        display: none;
+    }
 }
