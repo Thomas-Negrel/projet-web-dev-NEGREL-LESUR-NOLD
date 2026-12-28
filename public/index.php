@@ -4,6 +4,7 @@ session_start();
 require __DIR__ . '/../config/ConnexionBdd.php';
 
 // Core
+require __DIR__ . '/../src/Core/fonctions.php';
 require __DIR__ . '/../src/Core/Controleur.php';
 
 // Contrôleurs
