@@ -3,7 +3,7 @@
         <p class="hero-surtitre">L'expert de la pièce auto</p>
         <h1 class="hero-titre">La bonne pièce.<br><span class="accent-vif">Au bon prix.</span></h1>
         <p class="hero-texte">
-            Freinage, entretien, moteur : parcourez notre sélection de pièces de grandes marques.
+            Freinage, entretien, moteur :
         </p>
         <a href="catalogue" class="bouton">
             Explorer le catalogue
